@@ -402,14 +402,14 @@ public:
                 //     m_kf->setMaxIter(static_cast<size_t>(m_builder_config.ieskf_max_iter));
                 //     RCLCPP_WARN(this->get_logger(), "MaxIter_now: %d", MaxIter_now);
                 // }
-                else if(time_used < 30 && MaxIter_now < 5)
+                else if(time_used < 30 && MaxIter_now < 4)
                 {
                     m_kf->setMaxIter(static_cast<size_t>(MaxIter_now + 1));
                     RCLCPP_WARN(this->get_logger(), "MaxIter_now: %d", MaxIter_now);
                     Colddown = 5;
                 }
             }
-            else
+            else if(m_node_config.dynamic_MaxIter && Colddown >= 0)
             {
                 Colddown--;
             }
